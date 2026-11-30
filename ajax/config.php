@@ -15,12 +15,17 @@ if (checkAjaxRequest()) {
 
             switch ($_POST['key']) {
                 case 'maintenance':
-                    $htaccessContent = DEFAULT_HTACCESS;
-                    if ($_POST['val'] === 'false') {
-                        $htaccessContent .= "\n\r" . HTACCESS_CACHE;
-                    }
-
-                    updateFile(ROOT_PATH . '.htaccess', ['content' => $htaccessContent]);
+                    /* Mis en commentaires car la màj du .htaccess enlevait les clés systempay/innovorder.
+                     * Avantages : le .htaccess reste identique
+                     * Inconvénient : le cache reste activé même en maintenance
+                     * -> Penser à vider le cache après toute modification en mode maintenance
+                     * */
+//                    $htaccessContent = DEFAULT_HTACCESS;
+//                    if ($_POST['val'] === 'false') {
+//                        $htaccessContent .= "\n\r" . HTACCESS_CACHE;
+//                    }
+//
+//                    updateFile(ROOT_PATH . '.htaccess', ['content' => $htaccessContent]);
                     break;
                 case 'allowApi':
                     $Option->setType('DATA');
